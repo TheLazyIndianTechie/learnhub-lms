@@ -100,7 +100,7 @@ const formatDuration = (seconds: number) => {
   return `${minutes}m`;
 };
 
-export default function CourseLearningInterface({ params }: { params: { courseId: string } }) {
+export default function CourseLearningInterface() {
   const [currentLesson, setCurrentLesson] = useState(mockCourse.sections[0].lessons[2]); // Start with first incomplete lesson
   const [sidebarOpen, setSidebarOpen] = useState(true);
 
@@ -283,11 +283,11 @@ export default function CourseLearningInterface({ params }: { params: { courseId
                   <CardContent>
                     <div className="prose max-w-none">
                       <p className="text-gray-700 mb-4">
-                        Welcome to this lesson! In this video, we'll cover the fundamental concepts
+                        Welcome to this lesson! In this video, we&apos;ll cover the fundamental concepts
                         that will help you understand and work with React components effectively.
                       </p>
 
-                      <h3 className="text-lg font-semibold mb-3">What you'll learn:</h3>
+                      <h3 className="text-lg font-semibold mb-3">What you&apos;ll learn:</h3>
                       <ul className="list-disc list-inside space-y-2 text-gray-700 mb-6">
                         <li>How to create and render React components</li>
                         <li>The difference between functional and class components</li>

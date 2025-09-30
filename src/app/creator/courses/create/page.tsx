@@ -7,7 +7,6 @@ import { Input } from '@/components/ui/Input';
 import { Textarea } from '@/components/ui/Textarea';
 import { Select } from '@/components/ui/Select';
 import { ProgressBar } from '@/components/ui/ProgressBar';
-import { Badge } from '@/components/ui/Badge';
 
 const steps = [
   { id: 'setup', title: 'Course Setup', description: 'Basic course information' },
@@ -65,7 +64,7 @@ export default function CourseCreationWizard() {
     isPublished: false,
   });
 
-  const updateFormData = (field: string, value: any) => {
+  const updateFormData = (field: string, value: unknown) => {
     setFormData(prev => ({ ...prev, [field]: value }));
   };
 

@@ -2,7 +2,6 @@
 
 import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
-import { Button } from '@/components/ui/Button';
 import { Select } from '@/components/ui/Select';
 import { Badge } from '@/components/ui/Badge';
 import { ProgressBar } from '@/components/ui/ProgressBar';
@@ -203,7 +202,7 @@ export default function CreatorAnalytics() {
             </CardHeader>
             <CardContent>
               <div className="h-64 flex items-end justify-between space-x-2">
-                {mockAnalytics.revenue.monthly.map((data, index) => (
+                {mockAnalytics.revenue.monthly.map((data) => (
                   <div key={data.month} className="flex-1 flex flex-col items-center">
                     <div
                       className="w-full bg-primary rounded-t"
@@ -226,7 +225,7 @@ export default function CreatorAnalytics() {
             </CardHeader>
             <CardContent>
               <div className="space-y-4">
-                {mockAnalytics.revenue.byCourse.map((course, index) => (
+                {mockAnalytics.revenue.byCourse.map((course) => (
                   <div key={course.course} className="flex items-center justify-between">
                     <div className="flex-1">
                       <p className="text-sm font-medium text-gray-900 truncate">{course.course}</p>

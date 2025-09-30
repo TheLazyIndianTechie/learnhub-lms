@@ -40,7 +40,7 @@ export default function CreatorOnboarding() {
     courseIdeas: [] as string[],
   });
 
-  const updateFormData = (field: string, value: any) => {
+  const updateFormData = (field: string, value: unknown) => {
     setFormData(prev => ({ ...prev, [field]: value }));
   };
 
@@ -89,12 +89,12 @@ export default function CreatorOnboarding() {
             <div>
               <h2 className="text-2xl font-bold text-gray-900 mb-4">Welcome to Our Creator Platform!</h2>
               <p className="text-lg text-gray-600 mb-6">
-                We're excited to help you share your knowledge and build a successful online teaching career.
-                Let's set up your profile and get you started.
+                We&apos;re excited to help you share your knowledge and build a successful online teaching career.
+                Let&apos;s set up your profile and get you started.
               </p>
             </div>
             <div className="bg-blue-50 border border-blue-200 rounded-lg p-6">
-              <h3 className="text-lg font-semibold text-blue-900 mb-3">What you'll accomplish:</h3>
+              <h3 className="text-lg font-semibold text-blue-900 mb-3">What you&apos;ll accomplish:</h3>
               <ul className="text-left space-y-2 text-blue-800">
                 <li className="flex items-center">
                   <svg className="w-5 h-5 mr-3 text-blue-600" fill="currentColor" viewBox="0 0 24 24">
@@ -129,7 +129,7 @@ export default function CreatorOnboarding() {
         return (
           <div className="space-y-6">
             <div className="text-center mb-6">
-              <h3 className="text-xl font-semibold text-gray-900 mb-2">Let's create your creator profile</h3>
+              <h3 className="text-xl font-semibold text-gray-900 mb-2">Let&apos;s create your creator profile</h3>
               <p className="text-gray-600">This information will be visible to students and helps build trust</p>
             </div>
 
@@ -311,7 +311,7 @@ export default function CreatorOnboarding() {
         return (
           <div className="space-y-6">
             <div className="text-center mb-6">
-              <h3 className="text-xl font-semibold text-gray-900 mb-2">What's your teaching vision?</h3>
+              <h3 className="text-xl font-semibold text-gray-900 mb-2">What&apos;s your teaching vision?</h3>
               <p className="text-gray-600">Set your goals and start planning your courses</p>
             </div>
 
@@ -366,7 +366,7 @@ export default function CreatorOnboarding() {
               </svg>
             </div>
             <div>
-              <h2 className="text-2xl font-bold text-gray-900 mb-4">You're all set!</h2>
+              <h2 className="text-2xl font-bold text-gray-900 mb-4">You&apos;re all set!</h2>
               <p className="text-lg text-gray-600 mb-6">
                 Your creator profile is ready. Now you can start creating amazing courses
                 and sharing your knowledge with students worldwide.

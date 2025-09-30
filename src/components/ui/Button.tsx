@@ -9,6 +9,7 @@ const buttonVariants = cva(
       variant: {
         primary: 'bg-primary text-white hover:bg-blue-700 shadow-sm',
         secondary: 'bg-gray-100 text-gray-900 hover:bg-gray-200',
+        outline: 'border border-gray-300 bg-white text-gray-900 hover:bg-gray-50',
         ghost: 'border border-primary text-primary hover:bg-primary hover:text-white',
         success: 'bg-success text-white hover:bg-green-700 shadow-sm',
         error: 'bg-error text-white hover:bg-red-700 shadow-sm',

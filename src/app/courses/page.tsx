@@ -97,7 +97,7 @@ export default function CourseCatalog() {
   const [sortBy, setSortBy] = useState('newest');
 
   const filteredAndSortedCourses = useMemo(() => {
-    let filtered = mockCourses.filter(course => {
+    const filtered = mockCourses.filter(course => {
       const matchesSearch = course.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
                           course.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
                           course.instructor.toLowerCase().includes(searchTerm.toLowerCase());

@@ -25,14 +25,20 @@ export interface InputProps
   rightIcon?: React.ReactNode;
   error?: string;
   helperText?: string;
+  label?: string;
 }
 
 const Input = React.forwardRef<HTMLInputElement, InputProps>(
-  ({ className, type, variant, leftIcon, rightIcon, error, helperText, ...props }, ref) => {
+  ({ className, type, variant, leftIcon, rightIcon, error, helperText, label, ...props }, ref) => {
     const inputVariant = error ? 'error' : variant;
 
     return (
       <div className="space-y-1">
+        {label && (
+          <label className="block text-sm font-medium text-gray-700">
+            {label}
+          </label>
+        )}
         <div className="relative">
           {leftIcon && (
             <div className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500">

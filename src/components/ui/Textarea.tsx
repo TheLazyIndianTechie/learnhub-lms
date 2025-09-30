@@ -30,14 +30,20 @@ export interface TextareaProps
     VariantProps<typeof textareaVariants> {
   error?: string;
   helperText?: string;
+  label?: string;
 }
 
 const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
-  ({ className, variant, resize, error, helperText, ...props }, ref) => {
+  ({ className, variant, resize, error, helperText, label, ...props }, ref) => {
     const textareaVariant = error ? 'error' : variant;
 
     return (
       <div className="space-y-1">
+        {label && (
+          <label className="block text-sm font-medium text-gray-700">
+            {label}
+          </label>
+        )}
         <textarea
           className={cn(textareaVariants({ variant: textareaVariant, resize, className }))}
           ref={ref}

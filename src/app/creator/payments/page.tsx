@@ -3,7 +3,6 @@
 import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
-import { Input } from '@/components/ui/Input';
 import { Badge } from '@/components/ui/Badge';
 
 // Mock data - in real app this would come from Stripe API
@@ -67,7 +66,7 @@ export default function CreatorPayments() {
               <h2 className="text-2xl font-bold text-gray-900 mb-4">Connect Your Payment Account</h2>
               <p className="text-gray-600 mb-8">
                 To start receiving payments from your students, you need to connect a Stripe account.
-                This is secure and handled by Stripe's industry-leading payment processing.
+                This is secure and handled by Stripe&apos;s industry-leading payment processing.
               </p>
 
               <div className="bg-blue-50 border border-blue-200 rounded-lg p-6 mb-8">
@@ -77,7 +76,7 @@ export default function CreatorPayments() {
                     <svg className="w-5 h-5 mr-3 text-blue-600" fill="currentColor" viewBox="0 0 24 24">
                       <path d="M5 13l4 4L19 7" />
                     </svg>
-                    You'll be redirected to Stripe's secure setup
+                    You&apos;ll be redirected to Stripe&apos;s secure setup
                   </li>
                   <li className="flex items-center">
                     <svg className="w-5 h-5 mr-3 text-blue-600" fill="currentColor" viewBox="0 0 24 24">
@@ -104,7 +103,7 @@ export default function CreatorPayments() {
               </Button>
 
               <p className="text-sm text-gray-500 mt-4">
-                By connecting, you agree to Stripe's terms of service.
+                By connecting, you agree to Stripe&apos;s terms of service.
                 We take a 10% platform fee on all transactions.
               </p>
             </CardContent>

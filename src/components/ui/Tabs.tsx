@@ -77,6 +77,7 @@ export interface TabsProps extends VariantProps<typeof tabsVariants> {
   value?: string;
   onValueChange?: (value: string) => void;
   children: React.ReactNode;
+  className?: string;
 }
 
 const Tabs: React.FC<TabsProps> = ({
@@ -107,9 +108,7 @@ const Tabs: React.FC<TabsProps> = ({
   );
 };
 
-export interface TabsListProps extends React.HTMLAttributes<HTMLDivElement> {}
-
-const TabsList: React.FC<TabsListProps> = ({ className, children, ...props }) => {
+const TabsList: React.FC<React.HTMLAttributes<HTMLDivElement>> = ({ className, children, ...props }) => {
   const { variant } = useTabs();
   return (
     <div className={cn(tabsVariants({ variant }), className)} {...props}>
@@ -140,6 +139,7 @@ const Tab: React.FC<TabProps> = ({ value, className, children, ...props }) => {
 
 export interface TabsContentProps extends React.HTMLAttributes<HTMLDivElement> {
   value: string;
+  children?: React.ReactNode;
 }
 
 const TabsContent: React.FC<TabsContentProps> = ({ value, className, children, ...props }) => {

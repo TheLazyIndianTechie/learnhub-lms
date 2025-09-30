@@ -2,7 +2,6 @@ import React, { useRef, useEffect, useState } from 'react';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 import { Button } from './Button';
-import { ProgressBar } from './ProgressBar';
 
 const videoPlayerVariants = cva(
   'relative bg-black rounded-lg overflow-hidden',
@@ -22,7 +21,7 @@ const videoPlayerVariants = cva(
 );
 
 export interface VideoPlayerProps
-  extends React.VideoHTMLAttributes<HTMLVideoElement>,
+  extends Omit<React.VideoHTMLAttributes<HTMLVideoElement>, 'onProgress'>,
     VariantProps<typeof videoPlayerVariants> {
   src: string;
   poster?: string;
@@ -52,7 +51,7 @@ const VideoPlayer: React.FC<VideoPlayerProps> = ({
   const [duration, setDuration] = useState(0);
   const [volume, setVolume] = useState(1);
   const [isMuted, setIsMuted] = useState(false);
-  const [isFullscreen, setIsFullscreen] = useState(false);
+
   const [showCustomControls, setShowCustomControls] = useState(false);
 
   useEffect(() => {
@@ -135,20 +134,7 @@ const VideoPlayer: React.FC<VideoPlayerProps> = ({
     }
   };
 
-  const toggleFullscreen = () => {
-    const container = videoRef.current?.parentElement;
-    if (!container) return;
 
-    if (!isFullscreen) {
-      if (container.requestFullscreen) {
-        container.requestFullscreen();
-      }
-    } else {
-      if (document.exitFullscreen) {
-        document.exitFullscreen();
-      }
-    }
-  };
 
   const formatTime = (time: number) => {
     const minutes = Math.floor(time / 60);
@@ -261,17 +247,6 @@ const VideoPlayer: React.FC<VideoPlayerProps> = ({
               onChange={handleVolumeChange}
               className="w-20 h-1 bg-gray-600 rounded-lg appearance-none cursor-pointer slider"
             />
-
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={toggleFullscreen}
-              className="text-white hover:bg-white hover:bg-opacity-20 p-2"
-            >
-              <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z" />
-              </svg>
-            </Button>
           </div>
         </div>
       )}
