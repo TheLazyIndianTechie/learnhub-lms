@@ -32,13 +32,14 @@ export default function SignIn() {
       } else {
         // Redirect based on role
         const session = await getSession();
-        if (session?.user.role === 'CREATOR') {
+        if (session?.user?.role === 'CREATOR') {
           router.push('/creator/dashboard');
         } else {
           router.push('/student/dashboard');
         }
       }
-    } catch (error) {
+    } catch (err) {
+      console.error('Sign in error:', err);
       setError('An error occurred');
     } finally {
       setLoading(false);
@@ -95,7 +96,7 @@ export default function SignIn() {
 
         <div className="mt-6 text-center">
           <p className="text-sm text-gray-600">
-            Don't have an account?{' '}
+            Don&apos;t have an account?{' '}
             <Link href="/auth/signup" className="text-blue-600 hover:text-blue-500">
               Sign up
             </Link>

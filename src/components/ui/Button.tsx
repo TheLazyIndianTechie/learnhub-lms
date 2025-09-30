@@ -37,14 +37,17 @@ export interface ButtonProps
   leftIcon?: React.ReactNode;
   rightIcon?: React.ReactNode;
   loading?: boolean;
+  asChild?: boolean;
 }
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant, size, fullWidth, leftIcon, rightIcon, loading, children, disabled, ...props }, ref) => {
+  ({ className, variant, size, fullWidth, leftIcon, rightIcon, loading, children, disabled, asChild, ...props }, ref) => {
     const isDisabled = disabled || loading;
 
+    const Comp = asChild ? 'span' : 'button';
+
     return (
-      <button
+      <Comp
         className={cn(buttonVariants({ variant, size, fullWidth, className }))}
         ref={ref}
         disabled={isDisabled}
@@ -76,7 +79,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         {!loading && leftIcon && <span className="flex-shrink-0">{leftIcon}</span>}
         <span className={loading ? 'opacity-0' : ''}>{children}</span>
         {!loading && rightIcon && <span className="flex-shrink-0">{rightIcon}</span>}
-      </button>
+      </Comp>
     );
   }
 );
