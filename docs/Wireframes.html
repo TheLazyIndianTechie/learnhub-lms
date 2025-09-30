@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SaaS LMS - Detailed Wireframes Documentation</title>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #fafafa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        /* Navigation */
+        .nav {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+            position: sticky;
+            top: 20px;
+            z-index: 100;
+        }
+
+        .nav h3 {
+            margin-bottom: 15px;
+            color: #4a5568;
+        }
+
+        .nav ul {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 10px;
+        }
+
+        .nav a {
+            text-decoration: none;
+            color: #667eea;
+            padding: 8px 12px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+            display: block;
+        }
+
+        .nav a:hover {
+            background-color: #f7fafc;
+            color: #4c51bf;
+        }
+
+        /* Wireframe Sections */
+        .wireframe-section {
+            background: white;
+            margin-bottom: 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .wireframe-header {
+            background: #f8f9fa;
+            padding: 25px;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .wireframe-header h2 {
+            color: #2d3748;
+            font-size: 1.8em;
+            margin-bottom: 10px;
+        }
+
+        .wireframe-content {
+            padding: 30px;
+        }
+
+        /* Wireframe Display */
+        .wireframe {
+            background: #f8f9fa;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            line-height: 1.2;
+            white-space: pre;
+            overflow-x: auto;
+            color: #495057;
+        }
+
+        /* Annotations */
+        .annotations {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 0 5px 5px 0;
+        }
+
+        .annotations h4 {
+            color: #1976d2;
+            margin-bottom: 10px;
+        }
+
+        .annotations ul {
+            margin-left: 20px;
+        }
+
+        .annotations li {
+            margin-bottom: 5px;
+            color: #424242;
+        }
+
+        /* Mobile Wireframes */
+        .mobile-wireframes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .mobile-wireframe {
+            background: #f8f9fa;
+            border: 2px solid #dee2e6;
+            border-radius: 20px;
+            padding: 15px;
+            font-family: 'Courier New', monospace;
+            font-size: 11px;
+            line-height: 1.1;
+            white-space: pre;
+            text-align: left;
+            color: #495057;
+        }
+
+        /* Design Patterns */
+        .pattern-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .pattern-card {
+            background: #fff;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .pattern-card h4 {
+            color: #495057;
+            margin-bottom: 10px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .wireframe {
+                font-size: 10px;
+                padding: 15px;
+            }
+            
+            .mobile-wireframes {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background: white;
+            }
+            
+            .nav {
+                display: none;
+            }
+            
+            .wireframe-section {
+                page-break-inside: avoid;
+                margin-bottom: 30px;
+            }
+            
+            .wireframe {
+                border: 1px solid #000;
+            }
+        }
+
+        /* Table of Contents Styling */
+        .toc {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        .toc h3 {
+            margin-bottom: 15px;
+            color: #495057;
+        }
+
+        .toc ol {
+            margin-left: 20px;
+        }
+
+        .toc li {
+            margin-bottom: 8px;
+        }
+
+        .toc a {
+            text-decoration: none;
+            color: #667eea;
+        }
+
+        .toc a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>SaaS LMS Wireframes</h1>
+        <p>Detailed UI/UX Documentation for Learning Management System MVP</p>
+    </div>
+
+    <div class="container">
+        <!-- Navigation -->
+        <div class="nav">
+            <h3>Quick Navigation</h3>
+            <ul>
+                <li><a href="#homepage">Homepage/Landing</a></li>
+                <li><a href="#creator-signup">Creator Signup</a></li>
+                <li><a href="#course-setup">Course Setup</a></li>
+                <li><a href="#course-content">Course Content</a></li>
+                <li><a href="#creator-dashboard">Creator Dashboard</a></li>
+                <li><a href="#course-catalog">Course Catalog</a></li>
+                <li><a href="#course-detail">Course Detail</a></li>
+                <li><a href="#learning-interface">Learning Interface</a></li>
+                <li><a href="#student-dashboard">Student Dashboard</a></li>
+                <li><a href="#mobile-wireframes">Mobile Wireframes</a></li>
+                <li><a href="#design-patterns">Design Patterns</a></li>
+            </ul>
+        </div>
+
+        <!-- Table of Contents -->
+        <div class="toc">
+            <h3>Table of Contents</h3>
+            <ol>
+                <li><a href="#homepage">Homepage/Landing Page</a></li>
+                <li><a href="#creator-signup">Creator Signup Flow</a></li>
+                <li><a href="#course-setup">Course Creation Wizard - Setup</a></li>
+                <li><a href="#course-content">Course Creation - Content Structure</a></li>
+                <li><a href="#creator-dashboard">Creator Dashboard</a></li>
+                <li><a href="#course-catalog">Student Course Catalog</a></li>
+                <li><a href="#course-detail">Course Detail Page</a></li>
+                <li><a href="#learning-interface">Student Learning Interface</a></li>
+                <li><a href="#student-dashboard">Student Dashboard (My Courses)</a></li>
+                <li><a href="#mobile-wireframes">Mobile Wireframes</a></li>
+                <li><a href="#design-patterns">Key Design Patterns</a></li>
+            </ol>
+        </div>
+
+        <!-- Wireframe Sections -->
+        <section id="homepage" class="wireframe-section">
+            <div class="wireframe-header">
+                <h2>1. Homepage/Landing Page</h2>
+            </div>
+            <div class="wireframe-content">
+                <div class="wireframe">┌─────────────────────────────────────────────────────────────────┐
+│ [Logo: LearnHub]           [Login] [Start Teaching - Blue BTN]  │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                 │
+│    ┌─────────────────┐  Create and Sell Online Courses         │
+│    │                 │  Turn your expertise into income with   │
+│    │   Hero Video    │  our simple, beautiful platform        │
+│    │   (Auto-play)   │                                         │
+│    │   Course Demo   │  [Start Teaching Today - Large Blue]   │
+│    └─────────────────┘  [Browse Courses - Ghost Button]        │
+│                                                                 │
+├─────────────────────────────────────────────────────────────────┤
+│ ✓ 2-hour setup    ✓ Beautiful player   ✓ Instant payouts      │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                 │
+│ "How it works" - 3 Card Layout                                 │
+│ ┌─────────────┐ ┌─────────────┐ ┌─────────────┐              │
+│ │📹 Create    │ │🎯 Market    │ │💰 Earn      │              │
+│ │Upload videos│ │Share your   │ │Get paid     │              │
+│ │Build course │ │course link  │ │automatically│              │
+│ └─────────────┘ └─────────────┘ └─────────────┘              │
+│                                                                 │
+├─────────────────────────────────────────────────────────────────┤
+│ Featured Courses (4 cards, horizontal scroll on mobile)        │
+│ ┌────────────┐ ┌────────────┐ ┌────────────┐ ┌────────────┐   │
+│ │ Thumbnail  │ │ Thumbnail  │ │ Thumbnail  │ │ Thumbnail  │   │
+│ │ Title      │ │ Title      │ │ Title      │ │ Title      │   │
+│ │ Creator    │ │ Creator    │ │ Creator    │ │ Creator    │   │
+│ │ $99        │ │ $149       │ │ $79        │ │ $199       │   │
+│ └────────────┘ └────────────┘ └────────────┘ └────────────┘   │
+│                                                                 │
+├─────────────────────────────────────────────────────────────────┤
+│ Ready to start teaching?                                        │
+│ [Get Started Now - Blue] [Contact Sales - Ghost]               │
+├─────────────────────────────────────────────────────────────────┤
+│ Footer: Links, Social, Support                                  │
+└─────────────────────────────────────────────────────────────────┘</div>
+                
+                <div class="annotations">
+                    <h4>Design Annotations:</h4>
+                    <ul>
+                        <li>Hero video showcases platform in 30 seconds</li>
+                        <li>Primary CTA is "Start Teaching" - drives to creator signup</li>
+                        <li>Social proof through featured courses</li>
+                        <li>Mobile-first responsive design</li>
+                        <li>Clear value proposition in headline</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="creator-signup" class="wireframe-section">
+            <div class="wireframe-header">
+                <h2>2. Creator Signup Flow</h2>
+            </div>
+            <div class="wireframe-content">
+                <div class="wireframe">┌─────────────────────────────────────────────────────────────────┐
+│ [← Back to Home]                    [Logo: LearnHub]            │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                 │
+│  Progress: ● ○ ○ ○  (Step 1 of 4)                              │
+│                                                                 │
+│              Create Your Teaching Account                       │
+│                                                                 │
+│  ┌───────────────────────────────────────────────────────────┐ │
+│  │ Full Name*                                                │ │
+│  │ [John Doe                                            ]    │ │
+│  └───────────────────────────────────────────────────────────┘ │
+│                                                                 │
+│  ┌───────────────────────────────────────────────────────────┐ │
+│  │ Email Address*                                            │ │
+│  │ [john@example.com                                    ]    │ │
+│  └───────────────────────────────────────────────────────────┘ │
+│                                                                 │
+│  ┌───────────────────────────────────────────────────────────┐ │
+│  │ Password* (min 8 characters)                              │ │
+│  │ [••••••••                                           ] 👁  │ │
+│  └───────────────────────────────────────────────────────────┘ │
+│                                                                 │
+│  ☐ I agree to Terms of Service and Privacy Policy              │
+│  ☐ Send me tips and updates about teaching online              │
+│                                                                 │
+│  [Continue - Blue Button, Full Width]                          │
+│                                                                 │
+│  ─────────────── OR ───────────────                           │
+│                                                                 │
+│  [🅖 Continue with Google] [💼 Continue with LinkedIn]         │
+│                                                                 │
+│  Already have an account? [Sign In]                            │
+│                                                                 │
+└─────────────────────────────────────────────────────────────────┘</div>
+                
+                <div class="annotations">
+                    <h4>Design Annotations:</h4>
+                    <ul>
+                        <li>Progress indicator shows multi-step process</li>
+                        <li>Form validation on blur</li>
+                        <li>Social login options reduce friction</li>
+                        <li>Clear privacy acknowledgment</li>
+                        <li>Mobile-optimized input fields</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="course-setup" class="wireframe-section">
+            <div class="wireframe-header">
+                <h2>3. Course Creation Wizard - Step 1: Course Setup</h2>
+            </div>
+            <div class="wireframe-content">
+                <div class="wireframe">┌─────────────────────────────────────────────────────────────────┐
+│ [← Dashboard]  Course Creation Wizard              [Save Draft] │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                 │
+│ Progress: ● ○ ○ ○ ○  Step 1: Basic Information                 │
+│                                                                 │
+│ ┌─────────────────────────────────────────────────────────────┐ │
+│ │                    Course Details                           │ │
+│ │                                                             │ │
+│ │ Course Title*                                               │ │
+│ │ ┌─────────────────────────────────────────────────────────┐ │ │
+│ │ │ Complete Web Development Bootcamp 2024                 │ │ │
+│ │ └─────────────────────────────────────────────────────────┘ │ │
+│ │ 47/60 characters                                            │ │
+│ │                                                             │ │
+│ │ Course Subtitle                                             │ │
+│ │ ┌─────────────────────────────────────────────────────────┐ │ │
+│ │ │ Learn HTML, CSS, JavaScript, React and Node.js         │ │ │
+│ │ └─────────────────────────────────────────────────────────┘ │ │
+│ │ 52/120 characters                                           │ │
+│ │                                                             │ │
+│ │ Course Description*                                         │ │
+│ │ ┌─────────────────────────────────────────────────────────┐ │ │
+│ │ │ Master modern web development from scratch...          │ │ │
+│ │ │ [Rich text editor with basic formatting]               │ │ │
+│ │ │                                                         │ │ │
+│ │ └─────────────────────────────────────────────────────────┘ │ │
+│ │ 150/1000 characters                                         │ │
+│ │                                                             │ │
+│ │ Course Thumbnail*                                           │ │
+│ │ ┌─────────────────────────────────────────────────────────┐ │ │
+│ │ │           📁 Upload Image                               │ │ │
+│ │ │     Drag & drop or click to browse                     │ │ │
+│ │ │        Recommended: 1280x720px                         │ │ │
+│ │ └─────────────────────────────────────────────────────────┘ │ │
+│ │                                                             │ │
+│ │ Category*                                                   │ │
+│ │ ┌─────────────────────────────────────────────────────────┐ │ │
+│ │ │ [Select Category ▼]                                    │ │ │
+│ │ └─────────────────────────────────────────────────────────┘ │ │
+│ │                                                             │ │
+│ └─────────────────────────────────────────────────────────────┘ │
+│                                                                 │
+│ [← Previous]                           [Continue to Content →] │
+│                                                                 │
+└─────────────────────────────────────────────────────────────────┘</div>
+                
+                <div class="annotations">
+                    <h4>Design Annotations:</h4>
+                    <ul>
+                        <li>Character counters prevent content truncation</li>
+                        <li>Rich text editor for description formatting</li>
+                        <li>Drag-drop file upload with size recommendations</li>
+                        <li>Category dropdown with search functionality</li>
+                        <li>Auto-save draft every 30 seconds</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="course-content" class="wireframe-section">
+            <div class="wireframe-header">
+                <h2>4. Course Creation - Step 2: Content Structure</h2>
+            </div>
+            <div class="wireframe-content">
+                <div class="wireframe">┌─────────────────────────────────────────────────────────────────┐
+│ [← Dashboard]  Course Creation Wizard              [Save Draft] │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                 │
+│ Progress: ● ● ○ ○ ○  Step 2: Course Content                    │
+│                                                                 │
+│ ┌─────────────────────────────────────────────────────────────┐ │
+│ │                    Course Curriculum                        │ │
+│ │                                                             │ │
+│ │ Section 1: Getting Started                          [⋮] [✏] │ │
+│ │ ├─ Welcome to the Course                    [Upload] [⋮] [✏]│ │
+│ │ ├─ Setting up your environment             [Upload] [⋮] [✏]│ │
+│ │ └─ [+ Add Lesson]                                           │ │
+│ │                                                             │ │
+│ │ Section 2: HTML Fundamentals                        [⋮] [✏] │ │
+│ │ ├─ HTML Structure                          [Upload] [⋮] [✏]│ │
+│ │ ├─ Common HTML Tags                        [Upload] [⋮] [✏]│ │
+│ │ ├─ Forms and Inputs                        [Upload] [⋮] [✏]│ │
+│ │ └─ [+ Add Lesson]                                           │ │
+│ │                                                             │ │
+│ │ [+ Add Section]                                             │ │
+│ │                                                             │ │
+│ │ ┌─────────────────────────────────────────────────────────┐ │ │
+│ │ │ 📹 Upload Area                                          │ │ │
+│ │ │                                                         │ │ │
+│ │ │ Drag videos here or click to browse                    │ │ │
+│ │ │ Supported: MP4, MOV, AVI (max 2GB per file)            │ │ │
+│ │ │                                                         │ │ │
+│ │ │ [Browse Files] [Bulk Upload]                           │ │ │
+│ │ └─────────────────────────────────────────────────────────┘ │ │
+│ │                                                             │ │
+│ └─────────────────────────────────────────────────────────────┘ │
+│                                                                 │
+│ Total Duration: 4h 32m  |  8 Lessons  |  2 Sections            │
+│                                                                 │
+│ [← Course Details]                         [Continue to Price →]│
+│                                                                 │
+└─────────────────────────────────────────────────────────────────┘</div>
+                
+                <div class="annotations">
+                    <h4>Design Annotations:</h4>
+                    <ul>
+                        <li>Drag-drop interface for reordering sections/lessons</li>
+                        <li>Bulk upload for multiple videos</li>
+                        <li>Live duration calculation</li>
+                        <li>Contextual menu (⋮) for edit/delete actions</li>
+                        <li>Visual hierarchy shows section > lesson structure</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="creator-dashboard" class="wireframe-section">
+            <div class="wireframe-header">
+                <h2>5. Creator Dashboard</h2>
+            </div>
+            <div class="wireframe-content">
+                <div class="wireframe">┌─────────────────────────────────────────────────────────────────┐
+│ [Profile ▼]                                     [+ New Course]  │
+├─────────────────────────────────────────────────────────────────┤
+│ Dashboard                                                       │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                 │
+│ ┌─────────────┐ ┌─────────────┐ ┌─────────────┐ ┌─────────────┐│
+│ │ Total Revenue│ │ Students    │ │ Courses     │ │ Avg Rating  ││
+│ │    $1,247    │ │     43      │ │      3      │ │    4.8⭐    ││
+│ │  +$203 (19%)│ │  +12 (38%) │ │   1 Draft   │ │   (12 reviews││
+│ └─────────────┘ └─────────────┘ └─────────────┘ └─────────────┘│
+│                                                                 │
+│ Recent Activity                              [View All Activity]│
+│ ┌─────────────────────────────────────────────────────────────┐ │
+│ │ 🎓 Sarah completed "Web Dev Bootcamp"          2 hours ago  │ │
+│ │ 💰 Payment received: $149.00                  4 hours ago  │ │
+│ │ 📝 New student enrolled in "React Mastery"    6 hours ago  │ │
+│ │ ⭐ 5-star review on "Web Dev Bootcamp"         1 day ago   │ │
+│ └─────────────────────────────────────────────────────────────┘ │
+│                                                                 │
+│ Your Courses                                    [Create Course] │
+│ ┌─────────────────────────────────────────────────────────────┐ │
+│ │ ┌───────────┐ Complete Web Development Bootcamp             │ │
+│ │ │Thumbnail  │ Published • $149 • 31 students                │ │
+│ │ │  Image    │ 4.8⭐ (8 reviews) • Last updated: 2 days ago  │ │
+│ │ └───────────┘ [View] [Edit] [Analytics] [⋮]                 │ │
+│ ├─────────────────────────────────────────────────────────────┤ │
+│ │ ┌───────────┐ React Advanced Patterns                       │ │
+│ │ │Thumbnail  │ Published • $99 • 12 students                 │ │
+│ │ │  Image    │ 4.9⭐ (3 reviews) • Last updated: 1 week ago  │ │
+│ │ └───────────┘ [View] [Edit] [Analytics] [⋮]                 │ │
+│ ├─────────────────────────────────────────────────────────────┤ │
+│ │ ┌───────────┐ Node.js Masterclass                           │ │
+│ │ │   DRAFT   │ Draft • $0 • 0 students                       │ │
+│ │ │           │ 60% complete • Last edited: 3 hours ago       │ │
+│ │ └───────────┘ [Continue Editing] [Preview] [⋮]              │ │
+│ └─────────────────────────────────────────────────────────────┘ │
+│                                                                 │
+│ Quick Actions                                                   │
+│ [📊 View Analytics] [💰 Payouts] [👥 Students] [⚙️ Settings]    │
+│                                                                 │
+└─────────────────────────────────────────────────────────────────┘</div>
+                
+                <div class="annotations">
+                    <h4>Design Annotations:</h4>
+                    <ul>
+                        <li>Key metrics displayed prominently</li>
+                        <li>Real-time activity feed</li>
+                        <li>Course management with inline actions</li>
+                        <li>Draft courses shown with completion progress</li>
+                        <li>Quick access to common functions</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="course-catalog" class="wireframe-section">
+            <div class="wireframe-header">
+                <h2>6. Student Course Catalog</h2>
+            </div>
+            <div class="wireframe-content">
+                <div class="wireframe">┌─────────────────────────────────────────────────────────────────┐
+│ [Logo: LearnHub]  [🔍 Search courses...]    [Profile] [My Courses]│
+├─────────────────────────────────────────────────────────────────┤
+│                                                                 │
+│ Discover Courses                                                │
+│                                                                 │
+│ ┌─────────────────────────────────────────────────────────────┐ │
+│ │ Categories: [All] [Web Dev] [Design] [Business] [Marketing] │ │
+│ │ Filters: [Price ▼] [Duration ▼] [Level ▼] [Rating ▼]       │ │
+│ │                                          [Clear Filters]    │ │
+│ └─────────────────────────────────────────────────────────────┘ │
+│                                                                 │
+│ 47 courses found                               [Grid] [List] ●  │
+│                                                                 │
+│ ┌─────────────┐ ┌─────────────┐ ┌─────────────┐ ┌─────────────┐│
+│ │             │ │             │ │             │ │             ││
+│ │ Thumbnail   │ │ Thumbnail   │ │ Thumbnail   │ │ Thumbnail   ││
+│ │   Image     │ │   Image     │ │   Image     │ │   Image     ││
+│ │             │ │             │ │             │ │             ││
+│ │Complete Web │ │React Advanced│ │UI/UX Design │ │Digital      ││
+│ │Development  │ │Patterns     │ │Fundamentals │ │Marketing    ││
+│ │Bootcamp     │ │             │ │             │ │Mastery      ││
+│ │             │ │             │ │             │ │             ││
+│ │John Doe     │ │Jane Smith   │ │Mike Johnson │ │Sarah Wilson ││
+│ │4.8⭐ (23)    │ │4.9⭐ (12)    │ │4.7⭐ (8)     │ │4.6⭐ (15)    ││
+│ │8h 32m       │ │4h 15m       │ │6h 45m       │ │5h 20m       ││
+│ │$149         │ │$99          │ │$129         │ │$89          ││
+│ └─────────────┘ └─────────────┘ └─────────────┘ └─────────────┘│
+│                                                                 │
+│ ┌─────────────┐ ┌─────────────┐ ┌─────────────┐ ┌─────────────┐│
+│ │[More courses in similar grid layout...]                     │ │
+│ └─────────────┘ └─────────────┘ └─────────────┘ └─────────────┘│
+│                                                                 │
+│ [Load More Courses]                                             │
+│                                                                 │
+└─────────────────────────────────────────────────────────────────┘</div>
+                
+                <div class="annotations">
+                    <h4>Design Annotations:</h4>
+                    <ul>
+                        <li>Prominent search with autocomplete</li>
+                        <li>Category filtering with pill design</li>
+                        <li>Course cards show key decision factors</li>
+                        <li>Grid/list view toggle</li>
+                        <li>Infinite scroll with load more option</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="course-detail" class="wireframe-section">
+            <div class="wireframe-header">
+                <h2>7. Course Detail Page</h2>
+            </div>
+            <div class="wireframe-content">
+                <div class="wireframe">┌─────────────────────────────────────────────────────────────────┐
+│ [← Back to Courses]                          [Profile] [Cart: 0]│
+├─────────────────────────────────────────────────────────────────┤
+│                                                                 │
+│ ┌─────────────────────────────────────────────────────────────┐ │
+│ │ ┌────────────────────┐  Complete Web Development Bootcamp   │ │
+│ │ │                    │  Learn HTML, CSS, JavaScript, React  │ │
+│ │ │   Course Preview   │  and Node.js from scratch            │ │
+│ │ │      Video         │                                       │ │
+│ │ │    [▶️ PLAY]       │  By John Doe                          │ │
+│ │ │                    │  4.8⭐⭐⭐⭐⭐ (23 reviews)                │ │
+│ │ │   [🔊] [⚙️] [⛶]   │  43 students • Last updated 1/2024    │ │
+│ │ └────────────────────┘                                       │ │
+│ │                       ┌─────────────────────────────────────┐│ │
+│ │                       │              $149                   ││ │
+│ │                       │ [🎁 30-day money-back guarantee]    ││ │
+│ │                       │                                     ││ │
+│ │                       │ [Enroll Now - Large Blue Button]   ││ │
+│ │                       │                                     ││ │
+│ │                       │ This course includes:               ││ │
+│ │                       │ ✓ 8.5 hours on-demand video        ││ │
+│ │                       │ ✓ Lifetime access                   ││ │
+│ │                       │ ✓ Certificate of completion        ││ │
+│ │                       │ ✓ 30-day money back guarantee      ││ │
+│ │                       └─────────────────────────────────────┘│ │
+│ └─────────────────────────────────────────────────────────────┘ │
+│                                                                 │
+│ [Description] [Curriculum] [Instructor] [Reviews] [FAQ]         │
+│                                                                 │
+│ Course Description                                              │
+│ Master modern web development with this comprehensive course... │
+│ [Full description text...]                                     │
+│                                                                 │
+│ What you'll learn                                              │
+│ ✓ Build responsive websites with HTML5 & CSS3                 │
+│ ✓ Create interactive web apps with JavaScript                 │
+│ ✓ Master React for modern frontend development                │
+│ ✓ Build backend APIs with Node.js and Express                 │
+│                                                                 │
+│ Course Requirements                                             │
+│ • No prior programming experience required                     │
+│ • A computer with internet connection                         │
+│ • Willingness to learn and practice                           │
+│                                                                 │
+└─────────────────────────────────────────────────────────────────┘</div>
+                
+                <div class="annotations">
+                    <h4>Design Annotations:</h4>
+                    <ul>
+                        <li>Preview video auto-plays on hover</li>
+                        <li>Fixed purchase card on scroll (mobile: sticky bottom)</li>
+                        <li>Tabbed navigation for different sections</li>
+                        <li>Social proof prominently displayed</li>
+                        <li>Clear value proposition and guarantees</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="learning-interface" class="wireframe-section">
+            <div class="wireframe-header">
+                <h2>8. Student Learning Interface</h2>
+            </div>
+            <div class="wireframe-content">
+                <div class="wireframe">┌─────────────────────────────────────────────────────────────────┐
+│ [LearnHub] Complete Web Development Bootcamp    [Profile ▼] [X] │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                 │
+│ ┌───────────────────────────────────────────────────────────────┐│
+│ │                                                               ││
+│ │                    Video Player Area                          ││
+│ │                     [▶️ PLAY]                                 ││
+│ │                                                               ││
+│ │ [⏮] [⏸] [⏭] [🔊] [⚙️] [📱] [⛶]      [⏪15] 1.5x [⏩15]     ││
+│ │ ████████████████░░░░░░░░ 12:34 / 18:45                       ││
+│ └───────────────────────────────────────────────────────────────┘│
+│                                                                 │
+│ ┌─────────────────────────┐ ┌─────────────────────────────────┐ │
+│ │ 📚 Course Content      │ │ Lesson 2: Setting up Environment│ │
+│ │                        │ │                                 │ │
+│ │ 1. Getting Started ✓    │ │ In this lesson, we'll set up... │ │
+│ │  ├ Welcome (4:23) ✓    │ │                                 │ │
+│ │  └ Setup (6:15) ●      │ │ [Previous Lesson] [Next Lesson] │ │
+│ │                        │ │                                 │ │
+│ │ 2. HTML Fundamentals    │ │ [Mark as Complete] [Take Notes] │ │
+│ │  ├ Structure (8:45)    │ │                                 │ │
+│ │  ├ Tags (12:30)        │ │ ──── Progress: 12% ────         │ │
+│ │  └ Forms (15:20)       │ │ ████░░░░░░░░░░░░░░░░             │ │
+│ │                        │ │                                 │ │
+│ │ 3. CSS Basics          │ │ 📝 My Notes                     │ │
+│ │  ├ Selectors           │ │ [Collapsed - Click to expand]   │ │
+│ │  └ Layouts             │ │                                 │ │
+│ │                        │ │                                 │ │
+│ │ Progress: 2/15 lessons │ │                                 │ │
+│ └─────────────────────────┘ └─────────────────────────────────┘ │
+│                                                                 │
+└─────────────────────────────────────────────────────────────────┘</div>
+                
+                <div class="annotations">
+                    <h4>Design Annotations:</h4>
+                    <ul>
+                        <li>Full-screen video player with speed controls</li>
+                        <li>Sidebar shows course progress and navigation</li>
+                        <li>Auto-advance to next lesson option</li>
+                        <li>Progress tracking with visual indicators</li>
+                        <li>Note-taking functionality integrated</li>
+                        <li>Keyboard shortcuts support (spacebar, arrow keys)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="student-dashboard" class="wireframe-section">
+            <div class="wireframe-header">
+                <h2>9. Student Dashboard (My Courses)</h2>
+            </div>
+            <div class="wireframe-content">
+                <div class="wireframe">┌─────────────────────────────────────────────────────────────────┐
+│ [Logo: LearnHub]  [🔍 Search...]           [Profile] [Browse]   │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                 │
+│ My Learning Dashboard                                           │
+│                                                                 │
+│ ┌─────────────┐ ┌─────────────┐ ┌─────────────┐ ┌─────────────┐│
+│ │ Courses     │ │ Hours       │ │ Completed   │ │ Certificates││
+│ │     3       │ │    12.5     │ │      1      │ │      1      ││
+│ └─────────────┘ └─────────────┘ └─────────────┘ └─────────────┘│
+│                                                                 │
+│ Continue Learning                              [View All Courses]│
+│ ┌─────────────────────────────────────────────────────────────┐ │
+│ │ ┌───────────┐ Complete Web Development Bootcamp             │ │
+│ │ │Thumbnail  │ Progress: 12% complete                        │ │
+│ │ │  Image    │ ████░░░░░░░░░░░░░░░░░░░░░░░░░░                 │ │
+│ │ └───────────┘ Last watched: Setting up Environment          │ │
+│ │               [Continue Watching] [Download Certificate]    │ │
+│ ├─────────────────────────────────────────────────────────────┤ │
+│ │ ┌───────────┐ React Advanced Patterns                       │ │
+│ │ │Thumbnail  │ Progress: 78% complete                        │ │
+│ │ │  Image    │ ████████████████████░░░░░░░░                  │ │
+│ │ └───────────┘ Last watched: Custom Hooks Deep Dive          │ │
+│ │               [Continue Watching] [View Notes]              │ │
+│ ├─────────────────────────────────────────────────────────────┤ │
+│ │ ┌───────────┐ UI/UX Design Fundamentals                     │ │
+│ │ │Thumbnail  │ Progress: 100% complete ✓                     │ │
+│ │ │  Image    │ ████████████████████████████                  │ │
+│ │ └───────────┘ Completed on: Jan 15, 2024                    │ │
+│ │               [Rewatch] [Download Certificate] [Review]     │ │
+│ └─────────────────────────────────────────────────────────────┘ │
+│                                                                 │
+│ Recommended for You                            [See All]        │
+│ ┌─────────────┐ ┌─────────────┐ ┌─────────────┐                │
+│ │ Advanced    │ │ Node.js     │ │ GraphQL     │                │
+│ │ JavaScript  │ │ Masterclass │ │ Complete    │                │
+│ │ $99         │ │ $149        │ │ Guide $89   │                │
+│ └─────────────┘ └─────────────┘ └─────────────┘                │
+│                                                                 │
+└─────────────────────────────────────────────────────────────────┘</div>
+                
+                <div class="annotations">
+                    <h4>Design Annotations:</h4>
+                    <ul>
+                        <li>Overview stats provide learning motivation</li>
+                        <li>Visual progress bars show completion status</li>
+                        <li>Quick access to continue learning</li>
+                        <li>Course recommendations based on completed courses</li>
+                        <li>Easy access to certificates and notes</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="mobile-wireframes" class="wireframe-section">
+            <div class="wireframe-header">
+                <h2>10. Mobile Wireframes</h2>
+            </div>
+            <div class="wireframe-content">
+                <div class="mobile-wireframes">
+                    <div class="mobile-wireframe">┌─────────────────┐
+│[← Back] [Save]  │
+├─────────────────┤
+│                 │
+│ Step 1 of 5     │
+│ ● ○ ○ ○ ○       │
+│                 │
+│ Course Title*   │
+│ ┌─────────────┐ │
+│ │Web Dev Boot │ │
+│ │camp 2024    │ │
+│ └─────────────┘ │
+│ 47/60 chars     │
+│                 │
+│ Subtitle        │
+│ ┌─────────────┐ │
+│ │Learn HTML,  │ │
+│ │CSS, JS...   │ │
+│ └─────────────┘ │
+│                 │
+│ Description*    │
+│ ┌─────────────┐ │
+│ │Master modern│ │
+│ │web dev...   │ │
+│ │             │ │
+│ │             │ │
+│ └─────────────┘ │
+│                 │
+│ 📷 Course Image │
+│ ┌─────────────┐ │
+│ │ 📁 Upload   │ │
+│ │ Tap to add  │ │
+│ └─────────────┘ │
+│                 │
+│ Category*       │
+│ ┌─────────────┐ │
+│ │Programming ▼│ │
+│ └─────────────┘ │
+│                 │
+│ [Continue →]    │
+│                 │
+└─────────────────┘</div>
+
+                    <div class="mobile-wireframe">┌─────────────────┐
+│[☰] Course [⋮]  │
+├─────────────────┤
+│                 │
+│ ┌─────────────┐ │
+│ │             │ │
+│ │   Video     │ │
+│ │   Player    │ │
+│ │             │ │
+│ │ [▶️ PLAY]   │ │
+│ │             │ │
+│ │ ████░░░░░░░ │ │
+│ │ 5:23 / 12:45│ │
+│ └─────────────┘ │
+│                 │
+│ Setting up Env  │
+│ Progress: 12%   │
+│ ██░░░░░░░░░░░░ │
+│                 │
+│ [📝 Notes] [✓]  │
+│                 │
+│ In this lesson  │
+│ we'll configure │
+│ your dev env... │
+│                 │
+│ [← Prev][Next →]│
+│                 │
+│ ┌─────────────┐ │
+│ │📚 Curriculum│ │
+│ │─────────────│ │
+│ │1. Intro ✓   │ │
+│ │2. Setup ●   │ │
+│ │3. HTML      │ │
+│ │... +12 more │ │
+│ └─────────────┘ │
+└─────────────────┘</div>
+                </div>
+                
+                <div class="annotations">
+                    <h4>Mobile Design Annotations:</h4>
+                    <ul>
+                        <li>Optimized for thumb navigation</li>
+                        <li>Collapsible curriculum sidebar</li>
+                        <li>Touch-friendly video controls</li>
+                        <li>Swipe gestures for lesson navigation</li>
+                        <li>Simplified course creation flow</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="design-patterns" class="wireframe-section">
+            <div class="wireframe-header">
+                <h2>11. Key Design Patterns</h2>
+            </div>
+            <div class="wireframe-content">
+                <div class="pattern-grid">
+                    <div class="pattern-card">
+                        <h4>Progressive Disclosure</h4>
+                        <ul>
+                            <li>Multi-step forms break complex processes</li>
+                            <li>Collapsible sections reduce cognitive load</li>
+                            <li>Expandable course content in mobile view</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="pattern-card">
+                        <h4>Consistent Navigation</h4>
+                        <ul>
+                            <li>Persistent top navigation across all screens</li>
+                            <li>Breadcrumb navigation in multi-step flows</li>
+                            <li>Context-aware back buttons</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="pattern-card">
+                        <h4>Visual Hierarchy</h4>
+                        <ul>
+                            <li>Primary actions use blue buttons</li>
+                            <li>Secondary actions use ghost/outline buttons</li>
+                            <li>Key metrics highlighted with cards/boxes</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="pattern-card">
+                        <h4>Responsive Grid System</h4>
+                        <ul>
+                            <li>Course cards adapt from 4-column to single column</li>
+                            <li>Consistent spacing using 8px grid</li>
+                            <li>Mobile-first design approach</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="pattern-card">
+                        <h4>Status Communication</h4>
+                        <ul>
+                            <li>Progress indicators in multi-step flows</li>
+                            <li>Loading states during video upload/processing</li>
+                            <li>Success states for completed actions</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="annotations">
+                    <h4>Implementation Notes:</h4>
+                    <p>These wireframes form the foundation for the MVP, focusing on the core creator and student journeys while maintaining design consistency and usability across all touchpoints. Each pattern should be implemented consistently across the platform to ensure a cohesive user experience.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer style="text-align: center; margin-top: 60px; padding: 40px; background: #f8f9fa; border-radius: 10px; color: #6c757d;">
+            <h3>SaaS LMS Wireframes Documentation</h3>
+            <p>Complete UI/UX specifications for Learning Management System MVP</p>
+            <p><strong>Version:</strong> 1.0 | <strong>Date:</strong> October 2025</p>
+            <p>This document contains detailed wireframes for all key user flows and design patterns needed to build the MVP.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add active state to navigation based on scroll position
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('.wireframe-section');
+            const navLinks = document.querySelectorAll('.nav a');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.getBoundingClientRect().top;
+                if (sectionTop <= 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.style.backgroundColor = '';
+                link.style.color = '#667eea';
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.style.backgroundColor = '#667eea';
+                    link.style.color = 'white';
+                }
+            });
+        });
+
+        // Print functionality
+        function printDocument() {
+            window.print();
+        }
+        
+        // Add print button to header
+        document.querySelector('.header').innerHTML += '<br><button onclick="printDocument()" style="margin-top: 20px; padding: 10px 20px; background: rgba(255,255,255,0.2); color: white; border: 1px solid rgba(255,255,255,0.3); border-radius: 5px; cursor: pointer;">🖨️ Print Document</button>';
+    </script>
+</body>
+</html>
+
