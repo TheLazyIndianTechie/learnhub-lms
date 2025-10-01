@@ -2,7 +2,7 @@ import { NextAuthOptions } from 'next-auth';
 import CredentialsProvider from 'next-auth/providers/credentials';
 import GoogleProvider from 'next-auth/providers/google';
 import LinkedInProvider from 'next-auth/providers/linkedin';
-import { prisma } from './prisma';
+import { prisma } from '@/lib/prisma';
 import bcrypt from 'bcryptjs';
 
 declare module 'next-auth' {
@@ -71,6 +71,36 @@ export const authOptions: NextAuthOptions = {
     strategy: 'jwt',
   },
   callbacks: {
+    async signIn({ user, account, profile }) {
+      if (account?.provider === 'google' || account?.provider === 'linkedin') {
+        try {
+          // Check if user exists
+          const existingUser = await prisma.user.findUnique({
+            where: { email: user.email! }
+          });
+
+          if (!existingUser) {
+            // Create new user with default role STUDENT
+            await prisma.user.create({
+              data: {
+                email: user.email!,
+                role: 'STUDENT',
+                profileData: {
+                  name: user.name,
+                  image: user.image,
+                  provider: account.provider,
+                }
+              }
+            });
+          }
+          return true;
+        } catch (error) {
+          console.error('Error creating OAuth user:', error);
+          return false;
+        }
+      }
+      return true;
+    },
     async jwt({ token, user }) {
       if (user) {
         token.role = user.role;
