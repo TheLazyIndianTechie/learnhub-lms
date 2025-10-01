@@ -261,8 +261,7 @@ export default function CourseLearningInterface() {
               src={currentLesson.videoUrl}
               onProgress={handleProgressUpdate}
               onComplete={() => handleLessonComplete(currentLesson.id)}
-              showControls
-              showProgress
+              controls
             />
           </div>
 
